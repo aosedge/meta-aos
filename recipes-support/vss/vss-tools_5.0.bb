@@ -5,9 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=9741c346eef56131163e13b9db1241b3"
 BRANCH = "release/5.0"
 SRCREV = "9ba7f40c0995358a293aab729d57739c3e9b2829"
 
-SRC_URI = "git://github.com/COVESA/vss-tools.git;protocol=https;branch=${BRANCH} "
-
-S = "${WORKDIR}/git"
+SRC_URI = "git://github.com/COVESA/vss-tools.git;protocol=https;branch=${BRANCH};destsuffix=${BP}"
 
 inherit python_poetry_core
 

@@ -37,7 +37,7 @@ do_install:append() {
             ${D}${systemd_system_unitdir}/k3s.service
     fi
 
-    install -D -m 0644 ${WORKDIR}/config.yaml ${D}${sysconfdir}/rancher/k3s/config.yaml
+    install -D -m 0644 ${UNPACKDIR}/config.yaml ${D}${sysconfdir}/rancher/k3s/config.yaml
 
     # The rootfs (and so /etc) is read-only, but k3s writes its kubeconfig to /etc/rancher/k3s/k3s.yaml
     # and the node password to /etc/rancher/node/. Redirect both to the writable /var/lib/rancher; k3s

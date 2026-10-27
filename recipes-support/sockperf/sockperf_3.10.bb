@@ -9,10 +9,8 @@ SECTION = "console/network"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://copying;md5=b4563b57c98bc23c8cecbc0b6d9546e9"
 
-SRC_URI = "git://github.com/Mellanox/sockperf.git;protocol=https;branch=sockperf_v2"
+SRC_URI = "git://github.com/Mellanox/sockperf.git;protocol=https;branch=sockperf_v2;destsuffix=${BP}"
 SRCREV = "3c65ad99cd385e18f8a2a655c19826e81a4d17e8"
-
-S = "${WORKDIR}/git"
 
 inherit autotools
 

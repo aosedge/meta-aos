@@ -9,11 +9,9 @@ BRANCH = "main"
 SRCREV = "d9534bb269043be03c3557314db196013b27eec8"
 
 SRC_URI = " \
-    git://github.com/aosedge/telemetry_emulator.git;protocol=https;branch=${BRANCH} \
+    git://github.com/aosedge/telemetry_emulator.git;protocol=https;branch=${BRANCH};destsuffix=${BP} \
     file://telemetry-emulator.service \
 "
-
-S = "${WORKDIR}/git"
 
 RDEPENDS:${PN} = " \
     python3 \
@@ -46,5 +44,5 @@ FILES:${PN} += "${systemd_system_unitdir}/telemetry-emulator.service"
 
 do_install:append() {
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/*.service ${D}${systemd_system_unitdir}
+    install -m 0644 ${UNPACKDIR}/*.service ${D}${systemd_system_unitdir}
 }
