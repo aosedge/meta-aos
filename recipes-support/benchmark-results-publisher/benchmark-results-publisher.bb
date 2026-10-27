@@ -18,8 +18,6 @@ SRC_URI = " \
     file://benchmark-results-publisher.yml \
 "
 
-S = "${WORKDIR}"
-
 inherit systemd
 
 SYSTEMD_SERVICE:${PN} = "benchmark-results-publisher.service"
@@ -42,16 +40,16 @@ CONFFILES:${PN} += " \
 
 do_install() {
     install -d ${D}${libexecdir}/${BPN}
-    install -m 0755 ${WORKDIR}/benchmark_results_publisher.py \
+    install -m 0755 ${UNPACKDIR}/benchmark_results_publisher.py \
         ${D}${libexecdir}/${BPN}/benchmark_results_publisher.py
 
     install -d ${D}${systemd_system_unitdir}
     # AOS_NODE_HOSTNAME is the same variable event-exporter.bb uses for its own --node - see
     # benchmark-results-publisher.service's own comment on why this can't just be a literal "main".
     sed -e 's|@NODE@|${AOS_NODE_HOSTNAME}|' \
-        ${WORKDIR}/benchmark-results-publisher.service > ${D}${systemd_system_unitdir}/benchmark-results-publisher.service
+        ${UNPACKDIR}/benchmark-results-publisher.service > ${D}${systemd_system_unitdir}/benchmark-results-publisher.service
 
     install -d ${D}${sysconfdir}/benchmark-results-publisher
-    install -m 0644 ${WORKDIR}/benchmark-results-publisher.yml \
+    install -m 0644 ${UNPACKDIR}/benchmark-results-publisher.yml \
         ${D}${sysconfdir}/benchmark-results-publisher/benchmark-results-publisher.yml
 }

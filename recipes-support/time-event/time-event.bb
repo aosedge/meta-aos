@@ -14,13 +14,11 @@ SRC_URI = " \
     file://time_event.py \
 "
 
-S = "${WORKDIR}"
-
 RDEPENDS:${PN} += " \
     python3-core \
 "
 
 do_install() {
     install -d ${D}${bindir}
-    install -m 0755 ${WORKDIR}/time_event.py ${D}${bindir}/time_event.py
+    install -m 0755 ${UNPACKDIR}/time_event.py ${D}${bindir}/time_event.py
 }
