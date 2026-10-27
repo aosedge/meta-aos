@@ -2,7 +2,7 @@
 
 ## Prerequisite
 
-* meta-aos was verified and tested on Yocto 4.0 (Kirkstone) and 3.1 (Dunfell);
+* meta-aos was verified and tested on Yocto 5.0 (Scarthgap) and 6.0 (Wrynose);
 * required additional meta layers: meta-virtualization, meta-security;
 * init manager: systemd;
 * required distro features: security, seccomp;

@@ -7,7 +7,7 @@ require include/aos-core-release.inc
 
 SRCREV = "${AOS_CORE_SRCREV}"
 
-SRC_URI = "git://github.com/aosedge/aos_core_cpp.git;protocol=https;branch=${AOS_CORE_BRANCH}"
+SRC_URI = "git://github.com/aosedge/aos_core_cpp.git;protocol=https;branch=${AOS_CORE_BRANCH};destsuffix=${BP}"
 
 SRC_URI += " \
     file://cm.cfg \
@@ -15,8 +15,6 @@ SRC_URI += " \
     file://aos-target.conf \
     file://aos-dirs-service.conf \
 "
-
-S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig systemd
 
@@ -92,16 +90,16 @@ python do_update_config() {
 
 do_install:append() {
     install -d ${D}${sysconfdir}/aos
-    install -m 0644 ${WORKDIR}/cm.cfg ${D}${sysconfdir}/aos
+    install -m 0644 ${UNPACKDIR}/cm.cfg ${D}${sysconfdir}/aos
 
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/aos-cm.service ${D}${systemd_system_unitdir}
+    install -m 0644 ${UNPACKDIR}/aos-cm.service ${D}${systemd_system_unitdir}
 
     install -d ${D}${sysconfdir}/systemd/system/aos.target.d
-    install -m 0644 ${WORKDIR}/aos-target.conf ${D}${sysconfdir}/systemd/system/aos.target.d/${PN}.conf
+    install -m 0644 ${UNPACKDIR}/aos-target.conf ${D}${sysconfdir}/systemd/system/aos.target.d/${PN}.conf
 
     install -d ${D}${sysconfdir}/systemd/system/aos-cm.service.d
-    install -m 0644 ${WORKDIR}/aos-dirs-service.conf ${D}${sysconfdir}/systemd/system/aos-cm.service.d/10-aos-dirs-service.conf
+    install -m 0644 ${UNPACKDIR}/aos-dirs-service.conf ${D}${sysconfdir}/systemd/system/aos-cm.service.d/10-aos-dirs-service.conf
 
     install -d ${D}${MIGRATION_SCRIPTS_PATH}
     source_migration_path="/src/cm/database/migration"

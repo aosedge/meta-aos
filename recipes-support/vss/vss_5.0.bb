@@ -5,9 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=9741c346eef56131163e13b9db1241b3"
 BRANCH = "release/5.0"
 SRCREV = "f23ba53be78a8bf2b8df2496bbfccb2860913892"
 
-SRC_URI = "git://github.com/COVESA/vehicle_signal_specification.git;branch=${BRANCH};protocol=https"
-
-S = "${WORKDIR}/git"
+SRC_URI = "git://github.com/COVESA/vehicle_signal_specification.git;branch=${BRANCH};protocol=https;destsuffix=${BP}"
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 

@@ -11,13 +11,11 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 # setuptools3 the 1.0.6 recipe uses.
 inherit python_setuptools_build_meta
 
-SRC_URI = "git://github.com/containers/podman-compose.git;branch=main;protocol=https \
+SRC_URI = "git://github.com/containers/podman-compose.git;branch=main;protocol=https;destsuffix=${BP} \
            file://0001-pyproject-license-dict-form.patch \
 "
 
 SRCREV = "0f6537e9cfa38f6035ac57c1716b6d55dbaf3ca4"
-
-S = "${WORKDIR}/git"
 
 DEPENDS += "python3-pyyaml-native"
 
