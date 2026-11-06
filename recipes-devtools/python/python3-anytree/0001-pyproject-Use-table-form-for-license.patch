@@ -1,0 +1,25 @@
+From: Oleksandr Grytsov <oleksandr_grytsov@epam.com>
+Subject: [PATCH] pyproject: Use table form for license
+
+Older pdm-backend versions (e.g. 2.1.8 in scarthgap meta-python) do not
+support PEP 639 SPDX license expression strings and fail with:
+
+  Field `project.license` has an invalid type, expecting a dictionary of strings
+
+Use the table form which is accepted by both old and new pdm-backend.
+
+Upstream-Status: Inappropriate [oe specific, compatibility with older pdm-backend]
+
+Signed-off-by: Oleksandr Grytsov <oleksandr_grytsov@epam.com>
+---
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -8,7 +8,7 @@
+ dependencies = []
+ requires-python = ">=3.9.2,<4.0"
+ readme = "README.rst"
+-license = "Apache-2.0"
++license = {text = "Apache-2.0"}
+ keywords = [
+     "tree",
+     "tree data",
