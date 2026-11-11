@@ -20,6 +20,8 @@ inherit cmake pkgconfig systemd
 
 SYSTEMD_SERVICE:${PN} = "aos-cm.service"
 
+INSANE_SKIP:${PN}-staticdev += "buildpaths"
+
 MIGRATION_SCRIPTS_PATH = "${base_prefix}/usr/share/aos/cm/migration"
 
 FILES:${PN} += " \
