@@ -21,4 +21,5 @@ see [AosCore benchmarking](doc/benchmark.md) document.
 
 ## Misc
 
-* Set PREFERRED_PROVIDER_virtual/runc = "runc-opencontainers" to build runc from opencontainers.
+* AosCore uses `crun` as the default container runtime: `aos-servicemanager` depends on `crun`, and the
+  container runtime is set with `"type": "crun"` in the service manager config (`sm.cfg`).
