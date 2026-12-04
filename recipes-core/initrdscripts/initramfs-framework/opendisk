@@ -37,7 +37,13 @@ prepare_pkcs11() {
     fi
 
     if [ "$bootparam_opendisk_pkcs11" = "optee" ]; then
-        $OPTEE_SUPPLICANT &
+        # Same user as tee-supplicant@.service in the main rootfs, so files
+        # created in /var/lib/tee are accessible to it after switch_root.
+        if id teesuppl >/dev/null 2>&1; then
+            start-stop-daemon -S -b -c teesuppl -x "$(command -v $OPTEE_SUPPLICANT)"
+        else
+            $OPTEE_SUPPLICANT &
+        fi
         export CKTEEC_LOGIN_TYPE=user
     fi
 }
