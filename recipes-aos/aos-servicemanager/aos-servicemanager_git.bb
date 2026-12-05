@@ -57,7 +57,7 @@ RDEPENDS:${PN} += " \
 "
 
 RDEPENDS:${PN}:append:aos-secondary-node = " \
-    packagegroup-core-nfs-client \
+    nfs-mounts \
 "
 
 RRECOMMENDS:${PN} += " \
