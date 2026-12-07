@@ -34,9 +34,6 @@ create_boot_version() {
 
 # Set unit model
 
-AOS_UNIT_MODEL ?= "aos-unit"
-AOS_UNIT_VERSION ?= "1.0"
-
 ROOTFS_POSTPROCESS_COMMAND:append:aos-main-node = "set_unit_model;"
 
 set_unit_model() {
