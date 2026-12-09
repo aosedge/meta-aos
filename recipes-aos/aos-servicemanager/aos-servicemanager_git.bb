@@ -52,6 +52,7 @@ RDEPENDS:${PN} += " \
     quota \
     nftables \
     dnsmasq \
+    conmon \
     crun \
     aos-target \
 "
