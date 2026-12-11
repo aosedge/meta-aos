@@ -7,7 +7,7 @@ require include/aos-core-release.inc
 
 SRCREV = "${AOS_CORE_SRCREV}"
 
-SRC_URI = "git://github.com/aosedge/aos_core_cpp.git;protocol=https;branch=${AOS_CORE_BRANCH};destsuffix=${BP}"
+SRC_URI = "git://github.com/mlohvynenko/aos_core_cpp.git;protocol=https;branch=feature_use_conmon;destsuffix=${BP}"
 
 SRC_URI += " \
     file://sm.cfg \
@@ -52,6 +52,7 @@ RDEPENDS:${PN} += " \
     quota \
     nftables \
     dnsmasq \
+    conmon \
     crun \
     aos-target \
 "
