@@ -1,0 +1,14 @@
+[Unit]
+Description=Wait for AosCore main node NFS server
+DefaultDependencies=no
+ConditionPathExists=/var/aos/.provisionstate
+Wants=network-online.target
+After=network-online.target
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/bash -c 'until timeout 2 bash -c "</dev/tcp/@MAIN_NODE_HOSTNAME@/2049" 2>/dev/null; do sleep 2; done'
+TimeoutStartSec=180
