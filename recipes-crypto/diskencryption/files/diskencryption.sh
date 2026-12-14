@@ -144,7 +144,7 @@ encrypt_device() {
     echo "$passcode" | base64 -d | openssl pkeyutl -encrypt -inkey $tmp_path/encrypt.pub -pubin -out $tmp_path/passcode.enc
 
     # encrypt disk
-    echo "$passcode" | cryptsetup -q --type luks2 luksFormat "$DEVICE"
+    echo "$passcode" | cryptsetup -q --type luks2 --pbkdf pbkdf2 --pbkdf-force-iterations 1000 luksFormat "$DEVICE"
 
     local aos_token=$(jq -n -c \
         --arg type "aos-pkcs11" \
